@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 env:
-  VULNETIX_VERSION: v4.26.6
+  VULNETIX_VERSION: v0.0.1
 
 jobs:
   sbom:
@@ -58,23 +58,23 @@ jobs:
         include:
           - id: sca
             name: SCA
-            run: vulnetix sca --no-banner --no-progress --verbose
+            run: vulnesis sca --no-banner --no-progress --verbose
             artifact: .vulnetix/sbom.cdx.json
           - id: cbom
             name: CBOM
-            run: vulnetix cbom --output-file dist/ssvc.cbom.cdx.json --no-banner --no-progress --verbose
+            run: vulnesis cbom --output-file dist/ssvc.cbom.cdx.json --no-banner --no-progress --verbose
             artifact: dist/ssvc.cbom.cdx.json
           - id: aibom
             name: AIBOM
-            run: vulnetix aibom --commit-scan-max 1 --output-file dist/ssvc.aibom.cdx.json --no-banner --no-progress --verbose
+            run: vulnesis aibom --commit-scan-max 1 --output-file dist/ssvc.aibom.cdx.json --no-banner --no-progress --verbose
             artifact: dist/ssvc.aibom.cdx.json
           - id: license
             name: Licenses
-            run: vulnetix license --no-banner --no-progress --verbose && cp .vulnetix/sbom.cdx.json dist/ssvc.licenses.cdx.json
+            run: vulnesis license --no-banner --no-progress --verbose && cp .vulnetix/sbom.cdx.json dist/ssvc.licenses.cdx.json
             artifact: dist/ssvc.licenses.cdx.json
           - id: secrets
             name: Secrets
-            run: vulnetix secrets --ignore-binaries --ignore-git --no-banner --no-progress --verbose && cp .vulnetix/sast.sarif dist/ssvc.secrets.sarif || true
+            run: vulnesis secrets --ignore-binaries --ignore-git --no-banner --no-progress --verbose && cp .vulnetix/sast.sarif dist/ssvc.secrets.sarif || true
             artifact: dist/ssvc.secrets.sarif
 
     steps:
@@ -87,10 +87,10 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Authenticate with Vulnetix
-        run: vulnetix auth login --noninteractive --store project --no-banner --no-progress --verbose
+        run: vulnesis auth login --noninteractive --store project --no-banner --no-progress --verbose
 
       - name: Verify Vulnetix authentication
-        run: vulnetix auth verify --no-banner --no-progress --verbose
+        run: vulnesis auth verify --no-banner --no-progress --verbose
 
       - name: Run ${{ matrix.name }}
         continue-on-error: true
@@ -127,12 +127,12 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Authenticate with Vulnetix
-        run: vulnetix auth login --noninteractive --store project --no-banner --no-progress --verbose
+        run: vulnesis auth login --noninteractive --store project --no-banner --no-progress --verbose
 
       - name: Upload all artifacts to Vulnetix
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: vulnetix gha upload --org-id "$VULNETIX_ORG_ID" --json --no-banner --no-progress --verbose
+        run: vulnesis gha upload --org-id "$VULNETIX_ORG_ID" --json --no-banner --no-progress --verbose
 
       - name: Download all artifacts
         if: github.event_name == 'release'
