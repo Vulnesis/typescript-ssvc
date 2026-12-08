@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 env:
-  VULNETIX_VERSION: v0.0.1
+  VULNESIS_VERSION: v0.1.0
 
 jobs:
   sbom:
@@ -59,7 +59,7 @@ jobs:
           - id: sca
             name: SCA
             run: vulnesis sca --no-banner --no-progress --verbose
-            artifact: .vulnetix/sbom.cdx.json
+            artifact: .vulnesis/sbom.cdx.json
           - id: cbom
             name: CBOM
             run: vulnesis cbom --output-file dist/ssvc.cbom.cdx.json --no-banner --no-progress --verbose
@@ -70,26 +70,26 @@ jobs:
             artifact: dist/ssvc.aibom.cdx.json
           - id: license
             name: Licenses
-            run: vulnesis license --no-banner --no-progress --verbose && cp .vulnetix/sbom.cdx.json dist/ssvc.licenses.cdx.json
+            run: vulnesis license --no-banner --no-progress --verbose && cp .vulnesis/sbom.cdx.json dist/ssvc.licenses.cdx.json
             artifact: dist/ssvc.licenses.cdx.json
           - id: secrets
             name: Secrets
-            run: vulnesis secrets --ignore-binaries --ignore-git --no-banner --no-progress --verbose && cp .vulnetix/sast.sarif dist/ssvc.secrets.sarif || true
+            run: vulnesis secrets --ignore-binaries --ignore-git --no-banner --no-progress --verbose && cp .vulnesis/sast.sarif dist/ssvc.secrets.sarif || true
             artifact: dist/ssvc.secrets.sarif
 
     steps:
       - uses: actions/checkout@v7.0.1
 
-      - name: Install Vulnetix CLI
+      - name: Install Vulnesis CLI
         run: |
           curl -fsSL https://cli.vulnes.is/install.sh \
-            | sh -s -- --install-dir "$HOME/.local/bin" --version "$VULNETIX_VERSION"
+            | sh -s -- --install-dir "$HOME/.local/bin" --version "$VULNESIS_VERSION"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
-      - name: Authenticate with Vulnetix
+      - name: Authenticate with Vulnesis
         run: vulnesis auth login --noninteractive --store project --no-banner --no-progress --verbose
 
-      - name: Verify Vulnetix authentication
+      - name: Verify Vulnesis authentication
         run: vulnesis auth verify --no-banner --no-progress --verbose
 
       - name: Run ${{ matrix.name }}
@@ -120,16 +120,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
-      - name: Install Vulnetix CLI
+      - name: Install Vulnesis CLI
         run: |
           curl -fsSL https://cli.vulnes.is/install.sh \
-            | sh -s -- --install-dir "$HOME/.local/bin" --version "$VULNETIX_VERSION"
+            | sh -s -- --install-dir "$HOME/.local/bin" --version "$VULNESIS_VERSION"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
-      - name: Authenticate with Vulnetix
+      - name: Authenticate with Vulnesis
         run: vulnesis auth login --noninteractive --store project --no-banner --no-progress --verbose
 
-      - name: Upload all artifacts to Vulnetix
+      - name: Upload all artifacts to Vulnesis
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: vulnesis gha upload --org-id "$VULNETIX_ORG_ID" --json --no-banner --no-progress --verbose

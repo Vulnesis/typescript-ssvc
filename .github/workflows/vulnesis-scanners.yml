@@ -2,7 +2,7 @@
 # Re-run `vulnesis gha setup <tool>` to add a scanner; edits here are overwritten.
 #
 # Each scanner runs independently and uploads its report as a workflow
-# artifact. The publish job then hands every artifact to Vulnetix in one go,
+# artifact. The publish job then hands every artifact to Vulnesis in one go,
 # attributed to the tool that produced it.
 
 name: Third-Party Scanners
@@ -248,7 +248,7 @@ jobs:
           if [ -f Containerfile ]; then
             dockerfile=Containerfile
           fi
-          image="vulnetix-dockle:${GITHUB_SHA:-local}"
+          image="vulnesis-dockle:${GITHUB_SHA:-local}"
           docker build -f "$dockerfile" -t "$image" .
           go install github.com/goodwithtech/dockle/cmd/dockle@latest
           dockle --format sarif --output dockle.sarif "$image" || true
@@ -405,7 +405,7 @@ jobs:
           if [ -f Containerfile ]; then
             dockerfile=Containerfile
           fi
-          image="vulnetix-scan:${GITHUB_SHA:-local}"
+          image="vulnesis-scan:${GITHUB_SHA:-local}"
           if ! docker build -f "$dockerfile" -t "$image" . ; then
             echo '::warning::image build failed; nothing to scan'
             exit 0
@@ -901,7 +901,7 @@ jobs:
           if [ -f Containerfile ]; then
             dockerfile=Containerfile
           fi
-          image="vulnetix-scan:${GITHUB_SHA:-local}"
+          image="vulnesis-scan:${GITHUB_SHA:-local}"
           if ! docker build -f "$dockerfile" -t "$image" . ; then
             echo '::warning::image build failed; nothing to scan'
             exit 0
@@ -1001,7 +1001,7 @@ jobs:
           if [ -f Containerfile ]; then
             dockerfile=Containerfile
           fi
-          image="vulnetix-scan:${GITHUB_SHA:-local}"
+          image="vulnesis-scan:${GITHUB_SHA:-local}"
           if ! docker build -f "$dockerfile" -t "$image" . ; then
             echo '::warning::image build failed; nothing to scan'
             exit 0
@@ -1234,7 +1234,7 @@ jobs:
           retention-days: 7
 
   publish:
-    name: Publish to Vulnetix
+    name: Publish to Vulnesis
     runs-on: [self-hosted, Linux, X64, vulnesis-cf]
     needs: [bearer, cdxgen, checkov, detect-secrets, dockle, eslint, github-sbom, gitleaks, grype, grype-image, hadolint, kics, njsscan, noseyparker, opengrep, osv-scanner, retirejs, scancode, semgrep, shellcheck, syft, syft-image, trivy-config, trivy-fs, trivy-image, trufflehog, yarn-cyclonedx, zizmor]
     if: always()
@@ -1246,7 +1246,7 @@ jobs:
       VULNETIX_API_KEY: ${{ secrets.VULNETIX_API_KEY }}
     steps:
       - uses: actions/checkout@v7.0.1
-      - name: Install Vulnetix CLI
+      - name: Install Vulnesis CLI
         run: |
           curl -fsSL https://cli.vulnes.is/install.sh | sh -s -- --install-dir "$HOME/.local/bin"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"

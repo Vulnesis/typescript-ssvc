@@ -1,5 +1,5 @@
-# Managed by `vulnesis gha init`. Edit .vulnetix/workflow.yaml and re-run it.
-name: Vulnetix Security
+# Managed by `vulnesis gha init`. Edit .vulnesis/workflow.yaml and re-run it.
+name: Vulnesis Security
 
 on:
   push:
@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/secrets@v0.0.1
+      - uses: Vulnesis/cli/secrets@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
@@ -33,12 +33,12 @@ jobs:
           artifact-name: secrets
           fail-on-findings: false
           rules: |
-            Vulnetix/community-rules
-            Vulnetix/opa-fugue-regula
-            Vulnetix/opa-checkmarx-kics
-            Vulnetix/opa-cds-aws-tf
-            Vulnetix/opa-cigna-tf
-            Vulnetix/opa-aquasecurity-trivy
+            Vulnesis/community-rules
+            Vulnesis/opa-fugue-regula
+            Vulnesis/opa-checkmarx-kics
+            Vulnesis/opa-cds-aws-tf
+            Vulnesis/opa-cigna-tf
+            Vulnesis/opa-aquasecurity-trivy
           github-code-scanning: ${{ github.event_name == 'push' }}
 
   sast-typescript:
@@ -50,21 +50,21 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/sast/typescript@v0.0.1
+      - uses: Vulnesis/cli/sast/typescript@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
           artifact-name: sast-typescript
           fail-on-findings: false
           rules: |
-            Vulnetix/community-rules
-            Vulnetix/opa-fugue-regula
-            Vulnetix/opa-checkmarx-kics
-            Vulnetix/opa-cds-aws-tf
-            Vulnetix/opa-cigna-tf
-            Vulnetix/opa-aquasecurity-trivy
+            Vulnesis/community-rules
+            Vulnesis/opa-fugue-regula
+            Vulnesis/opa-checkmarx-kics
+            Vulnesis/opa-cds-aws-tf
+            Vulnesis/opa-cigna-tf
+            Vulnesis/opa-aquasecurity-trivy
           github-code-scanning: ${{ github.event_name == 'push' }}
-      - uses: Vulnesis/cli/sast@v0.0.1
+      - uses: Vulnesis/cli/sast@v0.1.0
         if: ${{ !cancelled() }}
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
@@ -73,12 +73,12 @@ jobs:
           artifact-name: sast-typescript-rest
           fail-on-findings: false
           rules: |
-            Vulnetix/community-rules
-            Vulnetix/opa-fugue-regula
-            Vulnetix/opa-checkmarx-kics
-            Vulnetix/opa-cds-aws-tf
-            Vulnetix/opa-cigna-tf
-            Vulnetix/opa-aquasecurity-trivy
+            Vulnesis/community-rules
+            Vulnesis/opa-fugue-regula
+            Vulnesis/opa-checkmarx-kics
+            Vulnesis/opa-cds-aws-tf
+            Vulnesis/opa-cigna-tf
+            Vulnesis/opa-aquasecurity-trivy
           github-code-scanning: ${{ github.event_name == 'push' }}
 
   sca-yarn:
@@ -90,14 +90,14 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/sca/yarn@v0.0.1
+      - uses: Vulnesis/cli/sca/yarn@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
           artifact-name: sca-yarn
           fail-on-findings: false
           github-code-scanning: ${{ github.event_name == 'push' }}
-      - uses: Vulnesis/cli/sca@v0.0.1
+      - uses: Vulnesis/cli/sca@v0.1.0
         if: ${{ !cancelled() }}
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
@@ -116,19 +116,19 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/containers@v0.0.1
+      - uses: Vulnesis/cli/containers@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
           artifact-name: containers
           fail-on-findings: false
           rules: |
-            Vulnetix/community-rules
-            Vulnetix/opa-fugue-regula
-            Vulnetix/opa-checkmarx-kics
-            Vulnetix/opa-cds-aws-tf
-            Vulnetix/opa-cigna-tf
-            Vulnetix/opa-aquasecurity-trivy
+            Vulnesis/community-rules
+            Vulnesis/opa-fugue-regula
+            Vulnesis/opa-checkmarx-kics
+            Vulnesis/opa-cds-aws-tf
+            Vulnesis/opa-cigna-tf
+            Vulnesis/opa-aquasecurity-trivy
           github-code-scanning: ${{ github.event_name == 'push' }}
 
   license:
@@ -140,7 +140,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/license@v0.0.1
+      - uses: Vulnesis/cli/license@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
@@ -154,7 +154,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/cbom@v0.0.1
+      - uses: Vulnesis/cli/cbom@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
@@ -167,7 +167,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/aibom@v0.0.1
+      - uses: Vulnesis/cli/aibom@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
@@ -189,7 +189,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-      - uses: Vulnesis/cli/analyze@v0.0.1
+      - uses: Vulnesis/cli/analyze@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
@@ -206,7 +206,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/sbom@v0.0.1
+      - uses: Vulnesis/cli/sbom@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
@@ -221,12 +221,12 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/sca@v0.0.1
+      - uses: Vulnesis/cli/sca@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
           fail-on-findings: false
-      - uses: Vulnesis/cli/report@v0.0.1
+      - uses: Vulnesis/cli/report@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
@@ -241,7 +241,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/triage@v0.0.1
+      - uses: Vulnesis/cli/triage@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
@@ -260,7 +260,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: Vulnesis/cli/gha-upload@v0.0.1
+      - uses: Vulnesis/cli/gha-upload@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
@@ -285,7 +285,7 @@ jobs:
           pattern: "{sca,cbom,aibom}"
           merge-multiple: true
           path: boms
-      - uses: Vulnesis/cli/tea-release@v0.0.1
+      - uses: Vulnesis/cli/tea-release@v0.1.0
         with:
           org-id: ${{ secrets.VULNETIX_ORG_ID }}
           api-key: ${{ secrets.VULNETIX_API_KEY }}
