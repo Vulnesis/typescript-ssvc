@@ -50,8 +50,10 @@ jobs:
     permissions:
       contents: read
     env:
-      VULNETIX_ORG_ID: ${{ secrets.VULNETIX_ORG_ID }}
-      VULNETIX_API_KEY: ${{ secrets.VULNETIX_API_KEY }}
+      VULNESIS_ORG_ID: ${{ secrets.VULNESIS_ORG_ID }}
+      VULNETIX_ORG_ID: ${{ secrets.VULNESIS_ORG_ID }}
+      VULNESIS_API_KEY: ${{ secrets.VULNESIS_API_KEY }}
+      VULNETIX_API_KEY: ${{ secrets.VULNESIS_API_KEY }}
     strategy:
       fail-fast: false
       matrix:
@@ -114,8 +116,10 @@ jobs:
       contents: write
       actions: read
     env:
-      VULNETIX_ORG_ID: ${{ secrets.VULNETIX_ORG_ID }}
-      VULNETIX_API_KEY: ${{ secrets.VULNETIX_API_KEY }}
+      VULNESIS_ORG_ID: ${{ secrets.VULNESIS_ORG_ID }}
+      VULNETIX_ORG_ID: ${{ secrets.VULNESIS_ORG_ID }}
+      VULNESIS_API_KEY: ${{ secrets.VULNESIS_API_KEY }}
+      VULNETIX_API_KEY: ${{ secrets.VULNESIS_API_KEY }}
 
     steps:
       - uses: actions/checkout@v7.0.1
@@ -132,7 +136,7 @@ jobs:
       - name: Upload all artifacts to Vulnesis
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: vulnesis gha upload --org-id "$VULNETIX_ORG_ID" --json --no-banner --no-progress --verbose
+        run: vulnesis gha upload --org-id "$VULNESIS_ORG_ID" --json --no-banner --no-progress --verbose
 
       - name: Download all artifacts
         if: github.event_name == 'release'
