@@ -211,6 +211,49 @@ item2,inactive,low`,
     });
   });
 
+  describe('CSV quoting', () => {
+    const csvSource: DataSource = {
+      sourceId: 'csv-quoted',
+      name: 'CSV Quoted',
+      type: 'file',
+      description: 'Test quoted CSV fields',
+      isActive: true,
+      priority: 1,
+      mimeTypes: ['text/csv'],
+      config: {
+        filePath: 'test.csv',
+        mimeType: 'text/csv'
+      }
+    };
+
+    it('keeps commas, escaped quotes and line breaks inside quoted fields', async () => {
+      const result = await extractor.extract({
+        sourceId: 'csv-quoted',
+        data: 'name,role,note\r\n"Smith, John",admin,"said ""hi"""\r\n\r\nJane,"user","line1\nline2"\r\n',
+        timestamp: Date.now()
+      }, csvSource);
+
+      expect(result.success).toBe(true);
+      expect(result.value).toEqual([
+        { name: 'Smith, John', role: 'admin', note: 'said "hi"' },
+        { name: 'Jane', role: 'user', note: 'line1\nline2' }
+      ]);
+    });
+
+    it('fills missing trailing fields with empty strings', async () => {
+      const result = await extractor.extract({
+        sourceId: 'csv-quoted',
+        data: 'a,b,c\n1,,\n2',
+        timestamp: Date.now()
+      }, csvSource);
+
+      expect(result.value).toEqual([
+        { a: '1', b: '', c: '' },
+        { a: '2', b: '', c: '' }
+      ]);
+    });
+  });
+
   describe('SQL extraction', () => {
     it('should extract from SQL array data with column', async () => {
       const sqlSource: DataSource = {

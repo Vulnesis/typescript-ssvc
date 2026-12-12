@@ -392,8 +392,11 @@ export class RuntimeDecisionTreeEvaluator {
     
     const paramPairs = paramsString.split('/');
     for (const pair of paramPairs) {
-      const [key, value] = pair.split(':');
-      if (key && value !== undefined) {
+      const sep = pair.indexOf(':');
+      if (sep < 0) continue;
+      const key = pair.slice(0, sep);
+      const value = pair.slice(sep + 1);
+      if (key) {
         params.set(key, value);
       }
     }

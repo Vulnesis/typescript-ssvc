@@ -10,7 +10,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as yaml from 'yaml';
 import { createHash } from 'crypto';
-import { execSync } from 'child_process';
+import { execFileSync } from 'child_process';
 
 interface EnumDefinition {
   [enumName: string]: string[];
@@ -86,10 +86,13 @@ class SSVCPluginGenerator {
     fs.writeFileSync(tsFile, tsCode);
     
     // Calculate checksum for formatted TypeScript file
-    const tsChecksum = this.calculateSHA1(tsCode);
+    const tsChecksum = this.calculateSHA256(tsCode);
     
     // Generate markdown documentation with checksum
-    let markdownCode = this.generateMarkdownDocs(config, pluginName, tsFile, tsChecksum);
+    // Record the path relative to the repository root so the docs do not leak the
+    // generating machine's directory layout and the verify command works from a checkout
+    const tsRelPath = path.relative(path.join(__dirname, '..'), tsFile).split(path.sep).join('/');
+    let markdownCode = this.generateMarkdownDocs(config, pluginName, tsRelPath, tsChecksum);
     const docsFile = path.join(this.docsDir, `${pluginName}.md`);
     
     if (!fs.existsSync(this.docsDir)) {
@@ -323,8 +326,11 @@ ${toVectorParams.join('\n')}
 
     const paramPairs = paramsString.split('/');
     for (const pair of paramPairs) {
-      const [key, value] = pair.split(':');
-      if (key && value !== undefined) {
+      const sep = pair.indexOf(':');
+      if (sep < 0) continue;
+      const key = pair.slice(0, sep);
+      const value = pair.slice(sep + 1);
+      if (key) {
         params.set(key, value);
       }
     }
@@ -411,8 +417,8 @@ ${traversalCode}
   }`;
   }
 
-  private calculateSHA1(content: string): string {
-    return createHash('sha1').update(content).digest('hex');
+  private calculateSHA256(content: string): string {
+    return createHash('sha256').update(content).digest('hex');
   }
 
   private generateMarkdownDocs(config: PluginConfig, pluginName: string, tsFile: string, tsChecksum: string): string {
@@ -487,7 +493,7 @@ ${this.generateVectorDocumentation(config, pluginName)}
 
 ## File Integrity Verification
 
-The generated files in this methodology have SHA1 checksums for verification:
+The generated files in this methodology have SHA-256 checksums for verification:
 
 ### Checksum Verification Commands
 
@@ -495,7 +501,7 @@ Verify the integrity of generated files using these commands:
 
 \`\`\`bash
 # Verify TypeScript plugin file
-echo "${tsChecksum}  ${tsFile}" | sha1sum -c
+echo "${tsChecksum}  ${tsFile}" | sha256sum -c
 \`\`\`
 
 **Why This Matters**: Checksum verification ensures that generated files haven't been tampered with or corrupted. This is important for:
@@ -646,7 +652,7 @@ const outcome = parsedDecision.evaluate();
       fs.writeFileSync(tempFile, code);
       
       // Format with prettier
-      const formattedCode = execSync(`npx prettier --parser typescript "${tempFile}"`, { 
+      const formattedCode = execFileSync('npx', ['prettier', '--parser', 'typescript', tempFile], { 
         encoding: 'utf8',
         stdio: ['pipe', 'pipe', 'inherit']
       });
@@ -670,7 +676,7 @@ const outcome = parsedDecision.evaluate();
       fs.writeFileSync(tempFile, code);
       
       // Format with prettier
-      const formattedCode = execSync(`npx prettier --parser markdown "${tempFile}"`, { 
+      const formattedCode = execFileSync('npx', ['prettier', '--parser', 'markdown', tempFile], { 
         encoding: 'utf8',
         stdio: ['pipe', 'pipe', 'inherit']
       });

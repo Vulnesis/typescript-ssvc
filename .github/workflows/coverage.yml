@@ -8,6 +8,9 @@ on:
     branches-ignore: ['dependabot/**']
     tags: ['**']
   pull_request:
+permissions:
+  contents: read
+
 jobs:
   build:
 

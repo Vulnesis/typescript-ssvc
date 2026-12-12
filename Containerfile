@@ -1,18 +1,22 @@
 # Use a base image with package manager for development tools
-FROM alpine:3.18 as tool-builder
+# Images are pinned by digest so every build starts from the same bytes;
+# refresh the digests deliberately (crane digest <image>:<tag>).
+FROM alpine:3.18@sha256:de0eb0b3f2a47ba1eb89389859a9bd88b28e82f5826b6969ad604979713c2d4f AS tool-builder
 
 # Install system dependencies (no Python - uv will manage it)
 # Note: Avoiding sudo/doas entirely for better container security
 # Alpine containers should avoid privilege escalation tools when possible
+# Versions are pinned to a release line (~) so patch updates still apply;
+# ca-certificates is a floor because its bundle must keep moving.
 RUN apk add --no-cache \
-    bash \
-    curl \
-    git \
-    jq \
-    wget \
-    ca-certificates \
-    tar \
-    gzip
+    bash~5.2 \
+    curl~8 \
+    git~2.40 \
+    jq~1.6 \
+    wget~1.21 \
+    "ca-certificates>=20230506-r0" \
+    tar~1.34 \
+    gzip~1.12
 
 # Install just (command runner) using official install script
 RUN curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh | bash -s -- --to /usr/local/bin && \
@@ -39,7 +43,7 @@ RUN export PATH="$HOME/.local/bin:$PATH" && \
     semgrep --version || echo "semgrep version check failed"
 
 # Now use chainguard/node as the final base
-FROM cgr.dev/chainguard/node:latest
+FROM cgr.dev/chainguard/node:latest@sha256:18a508808df9edb03fa8e0e44bfb3594114d3cef38843ca6763adc36572afd69
 
 # Switch to root for setup
 USER root
@@ -89,6 +93,9 @@ WORKDIR /workspace
 
 # Expose common development ports
 EXPOSE 3000 5000 8000 9229
+
+# An interactive development shell, not a service: there is nothing to probe
+HEALTHCHECK NONE
 
 # Override the default Node.js entrypoint to use shell for development
 ENTRYPOINT ["/bin/sh"]

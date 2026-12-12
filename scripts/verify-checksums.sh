@@ -14,7 +14,7 @@ for doc in docs/*.md; do
         
         if [ -n "$ts_path" ] && [ -n "$ts_checksum" ] && [ -f "$ts_path" ]; then
             echo "Verifying $ts_path..."
-            if echo "$ts_checksum  $ts_path" | sha1sum -c --quiet; then
+            if echo "$ts_checksum  $ts_path" | sha256sum -c --quiet; then
                 echo "✅ $ts_path checksum verified"
             else
                 echo "❌ CHECKSUM MISMATCH: $ts_path"
