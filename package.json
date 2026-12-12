@@ -51,7 +51,9 @@
   },
   "packageManager": "yarn@4.9.2",
   "resolutions": {
-    "minimatch": "^11.0.1",
-    "node-gyp": "^13.1.0"
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.10",
+    "node-gyp": "^13.2.0",
+    "tar": "^8.0.2"
   }
 }
