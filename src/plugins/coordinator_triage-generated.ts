@@ -12,7 +12,7 @@
  * @generated true
  * @source methodologies/coordinator_triage.yaml
  * @generator scripts/generate-plugins.ts
- * @lastGenerated 2025-09-01T14:11:05.988Z
+ * @lastGenerated 2026-12-12T22:25:45.842Z
  */
 
 export enum ReportPublicStatus {
@@ -221,8 +221,11 @@ export class DecisionCoordinatorTriage {
 
     const paramPairs = paramsString.split("/");
     for (const pair of paramPairs) {
-      const [key, value] = pair.split(":");
-      if (key && value !== undefined) {
+      const sep = pair.indexOf(":");
+      if (sep < 0) continue;
+      const key = pair.slice(0, sep);
+      const value = pair.slice(sep + 1);
+      if (key) {
         params.set(key, value);
       }
     }

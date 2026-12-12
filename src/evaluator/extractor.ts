@@ -212,30 +212,81 @@ export class DataExtractor {
   }
   
   /**
-   * Simple CSV parser
+   * CSV parser (RFC 4180): fields may be double-quoted, a quoted field may
+   * contain commas, line breaks and escaped quotes (""), and CRLF line endings
+   * are accepted. Blank lines are skipped.
    */
   private parseCSV(csvContent: string): any[] {
-    const lines = csvContent.split('\n').filter(line => line.trim());
-    if (lines.length === 0) return [];
-    
-    const headers = lines[0].split(',').map(h => h.trim());
+    const records = this.parseCSVRecords(csvContent);
+    if (records.length === 0) return [];
+
+    const headers = records[0].map(h => h.trim());
     const data = [];
-    
-    for (let i = 1; i < lines.length; i++) {
-      const values = lines[i].split(',').map(v => v.trim());
+
+    for (let i = 1; i < records.length; i++) {
+      const values = records[i].map(v => v.trim());
       const row: Record<string, string> = {};
-      
+
       headers.forEach((header, index) => {
         row[header] = values[index] || '';
       });
-      
+
       data.push(row);
     }
-    
+
     return data;
   }
-  
-  
+
+  private parseCSVRecords(csvContent: string): string[][] {
+    const records: string[][] = [];
+    let record: string[] = [];
+    let field = '';
+    let inQuotes = false;
+
+    const endRecord = () => {
+      record.push(field);
+      field = '';
+      // Skip blank lines (a single empty or whitespace-only field)
+      if (!(record.length === 1 && record[0].trim() === '')) {
+        records.push(record);
+      }
+      record = [];
+    };
+
+    for (let i = 0; i < csvContent.length; i++) {
+      const ch = csvContent[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (csvContent[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = false;
+          }
+        } else {
+          field += ch;
+        }
+      } else if (ch === '"' && field.trim() === '') {
+        field = '';
+        inQuotes = true;
+      } else if (ch === ',') {
+        record.push(field);
+        field = '';
+      } else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && csvContent[i + 1] === '\n') i++;
+        endRecord();
+      } else {
+        field += ch;
+      }
+    }
+    if (field !== '' || record.length > 0) {
+      endRecord();
+    }
+
+    return records;
+  }
+
+
   /**
    * YAML parser using yaml package
    */
@@ -383,8 +434,10 @@ export class JSONPathExtractor {
       
       // Handle array access
       if (segment.includes('[') && segment.includes(']')) {
-        const [key, indexStr] = segment.split('[');
-        const index = parseInt(indexStr.replace(']', ''));
+        const open = segment.indexOf('[');
+        const key = segment.slice(0, open);
+        const indexStr = segment.slice(open + 1, segment.indexOf(']', open));
+        const index = /^\d+$/.test(indexStr.trim()) ? parseInt(indexStr, 10) : NaN;
         
         if (key) {
           current = current[key];

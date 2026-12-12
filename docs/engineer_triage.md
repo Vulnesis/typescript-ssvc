@@ -2,11 +2,11 @@
 generated: true
 source: methodologies/engineer_triage.yaml
 generator: scripts/generate-plugins.ts
-lastGenerated: 2025-09-01T14:11:11.276Z
+lastGenerated: 2026-12-12T22:25:52.417Z
 generatedFiles:
   typescript:
-    path: /home/chris/github/typescript-ssvc/src/plugins/engineer_triage-generated.ts
-    checksum: 97e2398c39f7cc625fa33df18c1ad4c13f3740c8
+    path: src/plugins/engineer_triage-generated.ts
+    checksum: bea47e6d84a8ff95a686ff47b7d034f58cf9a899c2ef632fe3f38818c81013bd
 ---
 
 # Engineer Triage
@@ -499,7 +499,7 @@ const outcome = parsedDecision.evaluate();
 
 ## File Integrity Verification
 
-The generated files in this methodology have SHA1 checksums for verification:
+The generated files in this methodology have SHA-256 checksums for verification:
 
 ### Checksum Verification Commands
 
@@ -507,7 +507,7 @@ Verify the integrity of generated files using these commands:
 
 ```bash
 # Verify TypeScript plugin file
-echo "97e2398c39f7cc625fa33df18c1ad4c13f3740c8  /home/chris/github/typescript-ssvc/src/plugins/engineer_triage-generated.ts" | sha1sum -c
+echo "bea47e6d84a8ff95a686ff47b7d034f58cf9a899c2ef632fe3f38818c81013bd  src/plugins/engineer_triage-generated.ts" | sha256sum -c
 ```
 
 **Why This Matters**: Checksum verification ensures that generated files haven't been tampered with or corrupted. This is important for:

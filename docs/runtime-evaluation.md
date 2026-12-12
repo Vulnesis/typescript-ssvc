@@ -351,7 +351,7 @@ try {
 const pluginCache = new Map();
 
 function getCachedPlugin(yamlContent: string) {
-  const hash = require('crypto').createHash('sha1').update(yamlContent).digest('hex');
+  const hash = require('crypto').createHash('sha256').update(yamlContent).digest('hex');
   
   if (!pluginCache.has(hash)) {
     pluginCache.set(hash, createRuntimePlugin(yamlContent));

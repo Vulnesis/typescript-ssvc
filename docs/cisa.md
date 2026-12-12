@@ -2,11 +2,11 @@
 generated: true
 source: methodologies/cisa.yaml
 generator: scripts/generate-plugins.ts
-lastGenerated: 2025-09-01T14:11:02.851Z
+lastGenerated: 2026-12-12T22:25:42.484Z
 generatedFiles:
   typescript:
-    path: /home/chris/github/typescript-ssvc/src/plugins/cisa-generated.ts
-    checksum: 4bc4bb7cba265e5c63b26a8e44752b4d56d6bd6a
+    path: src/plugins/cisa-generated.ts
+    checksum: 4be543bd829f53737fbc22d01404c8b1a85f54a23ecf7717fd66ac54644d2490
 ---
 
 # CISA
@@ -207,7 +207,7 @@ const outcome = parsedDecision.evaluate();
 
 ## File Integrity Verification
 
-The generated files in this methodology have SHA1 checksums for verification:
+The generated files in this methodology have SHA-256 checksums for verification:
 
 ### Checksum Verification Commands
 
@@ -215,7 +215,7 @@ Verify the integrity of generated files using these commands:
 
 ```bash
 # Verify TypeScript plugin file
-echo "4bc4bb7cba265e5c63b26a8e44752b4d56d6bd6a  /home/chris/github/typescript-ssvc/src/plugins/cisa-generated.ts" | sha1sum -c
+echo "4be543bd829f53737fbc22d01404c8b1a85f54a23ecf7717fd66ac54644d2490  src/plugins/cisa-generated.ts" | sha256sum -c
 ```
 
 **Why This Matters**: Checksum verification ensures that generated files haven't been tampered with or corrupted. This is important for:

@@ -2,11 +2,11 @@
 generated: true
 source: methodologies/supplier.yaml
 generator: scripts/generate-plugins.ts
-lastGenerated: 2025-09-01T14:11:13.512Z
+lastGenerated: 2026-12-12T22:25:54.533Z
 generatedFiles:
   typescript:
-    path: /home/chris/github/typescript-ssvc/src/plugins/supplier-generated.ts
-    checksum: 21270c886797c48fe3564deff2e5712bed108d8a
+    path: src/plugins/supplier-generated.ts
+    checksum: b902f9b4b26d3ee86b79bb4a90db581b4972ee8c79d6677361ab8150b3d3a44c
 ---
 
 # Supplier
@@ -259,7 +259,7 @@ const outcome = parsedDecision.evaluate();
 
 ## File Integrity Verification
 
-The generated files in this methodology have SHA1 checksums for verification:
+The generated files in this methodology have SHA-256 checksums for verification:
 
 ### Checksum Verification Commands
 
@@ -267,7 +267,7 @@ Verify the integrity of generated files using these commands:
 
 ```bash
 # Verify TypeScript plugin file
-echo "21270c886797c48fe3564deff2e5712bed108d8a  /home/chris/github/typescript-ssvc/src/plugins/supplier-generated.ts" | sha1sum -c
+echo "b902f9b4b26d3ee86b79bb4a90db581b4972ee8c79d6677361ab8150b3d3a44c  src/plugins/supplier-generated.ts" | sha256sum -c
 ```
 
 **Why This Matters**: Checksum verification ensures that generated files haven't been tampered with or corrupted. This is important for:

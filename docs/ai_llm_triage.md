@@ -2,11 +2,11 @@
 generated: true
 source: methodologies/ai_llm_triage.yaml
 generator: scripts/generate-plugins.ts
-lastGenerated: 2025-09-01T14:11:00.739Z
+lastGenerated: 2026-12-12T22:25:40.574Z
 generatedFiles:
   typescript:
-    path: /home/chris/github/typescript-ssvc/src/plugins/ai_llm_triage-generated.ts
-    checksum: 5ed4f44decd6db119bb816b318488ef447c138fc
+    path: src/plugins/ai_llm_triage-generated.ts
+    checksum: c1029c272a42a2836d2604c2ca1b434fcfa0388d3235f7f8039db726b9ab41e2
 ---
 
 # AI/LLM Triage
@@ -232,7 +232,7 @@ const outcome = parsedDecision.evaluate();
 
 ## File Integrity Verification
 
-The generated files in this methodology have SHA1 checksums for verification:
+The generated files in this methodology have SHA-256 checksums for verification:
 
 ### Checksum Verification Commands
 
@@ -240,7 +240,7 @@ Verify the integrity of generated files using these commands:
 
 ```bash
 # Verify TypeScript plugin file
-echo "5ed4f44decd6db119bb816b318488ef447c138fc  /home/chris/github/typescript-ssvc/src/plugins/ai_llm_triage-generated.ts" | sha1sum -c
+echo "c1029c272a42a2836d2604c2ca1b434fcfa0388d3235f7f8039db726b9ab41e2  src/plugins/ai_llm_triage-generated.ts" | sha256sum -c
 ```
 
 **Why This Matters**: Checksum verification ensures that generated files haven't been tampered with or corrupted. This is important for:

@@ -2,11 +2,11 @@
 generated: true
 source: methodologies/coordinator_publication.yaml
 generator: scripts/generate-plugins.ts
-lastGenerated: 2025-09-01T14:11:04.933Z
+lastGenerated: 2026-12-12T22:25:44.445Z
 generatedFiles:
   typescript:
-    path: /home/chris/github/typescript-ssvc/src/plugins/coordinator_publication-generated.ts
-    checksum: 920af7a060f9ffbaf15a225d2086daab6f0386f9
+    path: src/plugins/coordinator_publication-generated.ts
+    checksum: e92690e75ac4f4e972a059eb0f6877c164805066d4cf95e3d3d77acf4224606a
 ---
 
 # Coordinator Publication
@@ -197,7 +197,7 @@ const outcome = parsedDecision.evaluate();
 
 ## File Integrity Verification
 
-The generated files in this methodology have SHA1 checksums for verification:
+The generated files in this methodology have SHA-256 checksums for verification:
 
 ### Checksum Verification Commands
 
@@ -205,7 +205,7 @@ Verify the integrity of generated files using these commands:
 
 ```bash
 # Verify TypeScript plugin file
-echo "920af7a060f9ffbaf15a225d2086daab6f0386f9  /home/chris/github/typescript-ssvc/src/plugins/coordinator_publication-generated.ts" | sha1sum -c
+echo "e92690e75ac4f4e972a059eb0f6877c164805066d4cf95e3d3d77acf4224606a  src/plugins/coordinator_publication-generated.ts" | sha256sum -c
 ```
 
 **Why This Matters**: Checksum verification ensures that generated files haven't been tampered with or corrupted. This is important for:

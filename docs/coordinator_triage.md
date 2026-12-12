@@ -2,11 +2,11 @@
 generated: true
 source: methodologies/coordinator_triage.yaml
 generator: scripts/generate-plugins.ts
-lastGenerated: 2025-09-01T14:11:07.041Z
+lastGenerated: 2026-12-12T22:25:48.124Z
 generatedFiles:
   typescript:
-    path: /home/chris/github/typescript-ssvc/src/plugins/coordinator_triage-generated.ts
-    checksum: feabad7fc5625cead87d38d181ce39e451ad149a
+    path: src/plugins/coordinator_triage-generated.ts
+    checksum: ce1db337bf17bac6a97f21995e85f59e1c3d54f6fa0a30f8accdcc16c0991903
 ---
 
 # Coordinator Triage
@@ -487,7 +487,7 @@ const outcome = parsedDecision.evaluate();
 
 ## File Integrity Verification
 
-The generated files in this methodology have SHA1 checksums for verification:
+The generated files in this methodology have SHA-256 checksums for verification:
 
 ### Checksum Verification Commands
 
@@ -495,7 +495,7 @@ Verify the integrity of generated files using these commands:
 
 ```bash
 # Verify TypeScript plugin file
-echo "feabad7fc5625cead87d38d181ce39e451ad149a  /home/chris/github/typescript-ssvc/src/plugins/coordinator_triage-generated.ts" | sha1sum -c
+echo "ce1db337bf17bac6a97f21995e85f59e1c3d54f6fa0a30f8accdcc16c0991903  src/plugins/coordinator_triage-generated.ts" | sha256sum -c
 ```
 
 **Why This Matters**: Checksum verification ensures that generated files haven't been tampered with or corrupted. This is important for:
