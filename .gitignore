@@ -142,8 +142,7 @@ osv.sarif.json
 ssvc.cdx.json
 ssvc.spdx.json
 
-# Vulnetix credentials
-.vulnetix/
+# Vulnesis credentials
 
 # No AI files
 CLAUDE.md
@@ -155,10 +154,9 @@ QWEN.md
 OpenCode.md
 .opencode/
 
-# Root-level scan artefact from a local `vulnetix` run; the workflow writes
-# .vulnetix/sbom.cdx.json and ssvc.cdx.json, never this one.
+# Root-level scan artefact from a local `vulnesis` run; the workflow writes
+# .vulnesis/sbom.cdx.json and ssvc.cdx.json, never this one.
 sbom.cdx.json
-.vulnetix/
 .vulnesis/*
 !.vulnesis/workflow.yaml
 !.vulnesis/memory.yaml
