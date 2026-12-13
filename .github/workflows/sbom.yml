@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 env:
-  VULNESIS_VERSION: v0.1.0
+  VULNESIS_VERSION: v0.2.8
 
 jobs:
   sbom:
