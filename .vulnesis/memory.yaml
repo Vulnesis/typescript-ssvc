@@ -1,0 +1,148 @@
+version: "1"
+suppressions:
+    - uuid: 6394181a-ab87-4b6b-b1b0-3c75274f93fd
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/triage@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with the published package
+      created_at: 1797130082
+      is_active: true
+      origin: cli
+    - uuid: 0e7e3f0e-9f32-4c34-89a1-9c776e164b14
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/report@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with the published package
+      created_at: 1797130083
+      is_active: true
+      origin: cli
+    - uuid: 78b34553-50f6-4cfc-949a-bd7e57812d1d
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/containers@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with the published package
+      created_at: 1797130083
+      is_active: true
+      origin: cli
+    - uuid: 2c20846a-2da7-4b67-9c16-f46e4e9d87d3
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/sca/yarn@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with the published package
+      created_at: 1797130083
+      is_active: true
+      origin: cli
+    - uuid: 2e21845f-dd04-4463-885c-4bde8e620ad5
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/sast/typescript@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action against this repo; it is not linked into or distributed with the published package
+      created_at: 1797130083
+      is_active: true
+      origin: cli
+    - uuid: 1ff9ea49-5088-4416-bfaa-2bf036695281
+      rule_id: LICENSE:unknown-license:apk:bash~5.2@
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: GPL-3.0-or-later (Alpine APKBUILD); installed in the tool-builder stage of the development Containerfile, never part of the published npm package'
+      created_at: 1797130083
+      is_active: true
+      origin: cli
+    - uuid: 59d2ec13-5082-4dcd-958e-f1736d282f28
+      rule_id: LICENSE:unknown-license:apk:curl~8@
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: curl (Alpine APKBUILD); installed in the tool-builder stage of the development Containerfile, never part of the published npm package'
+      created_at: 1797130084
+      is_active: true
+      origin: cli
+    - uuid: aa453c3c-1ce7-479e-9304-194dabc253c0
+      rule_id: LICENSE:unknown-license:apk:git~2.40@
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: GPL-2.0-only (Alpine APKBUILD); installed in the tool-builder stage of the development Containerfile, never part of the published npm package'
+      created_at: 1797130084
+      is_active: true
+      origin: cli
+    - uuid: b707683d-45ce-4efe-8d8d-ebe7731853e8
+      rule_id: LICENSE:unknown-license:apk:jq~1.6@
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: MIT (Alpine APKBUILD); installed in the tool-builder stage of the development Containerfile, never part of the published npm package'
+      created_at: 1797130084
+      is_active: true
+      origin: cli
+    - uuid: b6da03f4-859f-43b7-a026-e8e91f5e5c4b
+      rule_id: LICENSE:unknown-license:apk:wget~1.21@
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: GPL-3.0-or-later (Alpine APKBUILD); installed in the tool-builder stage of the development Containerfile, never part of the published npm package'
+      created_at: 1797130084
+      is_active: true
+      origin: cli
+    - uuid: f9b1813f-0ade-4a49-a8c1-d90dfafa83d0
+      rule_id: LICENSE:unknown-license:apk:tar~1.34@
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: GPL-3.0-or-later (Alpine APKBUILD); installed in the tool-builder stage of the development Containerfile, never part of the published npm package'
+      created_at: 1797130084
+      is_active: true
+      origin: cli
+    - uuid: 136f088e-c262-496a-b28d-e94723f8b784
+      rule_id: LICENSE:unknown-license:apk:gzip~1.12@
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: GPL-3.0-or-later (Alpine APKBUILD); installed in the tool-builder stage of the development Containerfile, never part of the published npm package'
+      created_at: 1797130084
+      is_active: true
+      origin: cli
+    - uuid: 643098e5-fdb6-47e3-8cf3-2adf8ed34ebb
+      rule_id: LICENSE:unknown-license:oci:alpine@3.18
+      category: license
+      type: risk_accepted
+      reason: Base image of the development Containerfile; an OS image carries one licence per contained package, not one of its own; never part of the published npm package
+      created_at: 1797130085
+      is_active: true
+      origin: cli
+    - uuid: c96a1da7-e61f-4570-9dac-65f6a1dcba76
+      rule_id: LICENSE:unknown-license:oci:cgr.dev/chainguard/node@latest
+      category: license
+      type: risk_accepted
+      reason: Final stage of the development Containerfile; an OS image carries one licence per contained package (Node.js is MIT), not one of its own; never part of the published npm package
+      created_at: 1797130085
+      is_active: true
+      origin: cli
+    - uuid: ce3aef83-b6a2-45da-b90a-41e429bf5b8c
+      rule_id: LICENSE:unknown-license:npm:corepack@
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: MIT (npm registry). Installed globally in the development Containerfile and named in the justfile setup notes; never a dependency of the package'
+      created_at: 1797130085
+      is_active: true
+      origin: cli
+    - uuid: 1134aca1-ba26-4d26-b7dc-0abdd4fdbde4
+      rule_id: LICENSE:unknown-license:npm:@microsoft/eslint-formatter-sarif@
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: MIT (npm registry). Installed unpinned by the generated vulnesis-scanners.yml eslint job for CI only'
+      created_at: 1797130085
+      is_active: true
+      origin: cli
+    - uuid: 8ecf638a-b785-41ef-ab98-97f41e1a60cf
+      rule_id: LICENSE:not-osi-approved:npm:caniuse-lite@1.0.30001820
+      category: license
+      type: risk_accepted
+      reason: CC-BY-4.0 browser data, pulled in only by dev tooling (jest via browserslist); the published package depends on jsonpath-plus and yaml alone
+      created_at: 1797130085
+      is_active: true
+      origin: cli
+    - uuid: b156b8ee-973c-4818-a6f9-9d73827ac7ec
+      category: sca
+      type: deferred
+      reason: 'No fixed braces release (affects through 3.0.3, the latest). Dev-only: reached through jest via micromatch with developer-written patterns; the published package depends on jsonpath-plus and yaml alone'
+      finding_id: CVE-2026-93687
+      repository_full_name: Vulnesis/typescript-ssvc
+      created_at: 1797130442
+      expires_at: 1799722442
+      is_active: true
+      origin: cli

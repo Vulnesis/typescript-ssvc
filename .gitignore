@@ -161,3 +161,4 @@ sbom.cdx.json
 .vulnetix/
 .vulnesis/*
 !.vulnesis/workflow.yaml
+!.vulnesis/memory.yaml
